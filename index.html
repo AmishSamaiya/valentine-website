@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            background-color: #f8cdd0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: #b30000;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .yes-button {
+            background-color: green;
+            color: white;
+        }
+
+        .no-button {
+            background-color: red;
+            color: white;
+        }
+
+        img {
+            margin-top: 40px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<button class="yes-button" onclick="handleYesClick()">Yes</button>
+<button class="no-button" onclick="handleNoClick()">Really sure??</button>
+
+<br>
+
+<img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+<script>
+let messages = [
+    "Are you sure?",
+    "Think again 🥺",
+    "Last chance!",
+    "Don't break my heart 💔",
+    "Pleaseee 🥹"
+];
+
+let messageIndex = 0;
+
+function handleNoClick() {
+    const noButton = document.querySelector(".no-button");
+    const yesButton = document.querySelector(".yes-button");
+
+    noButton.textContent = messages[messageIndex];
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    let currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+    );
+
+    yesButton.style.fontSize = (currentSize * 1.4) + "px";
+}
+
+function handleYesClick() {
+    window.location.href = "yes_page.html";
+}
+</script>
+
+</body>
+</html>
